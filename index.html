@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AD Architectural Design | Architectural Draftsman</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0b0b0b;
+    color: #f5f5f5;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+.container {
+    width: 90%;
+    max-width: 1350px;
+    margin: auto;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 25px 0;
+
+    background: rgba(8,8,8,0.78);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.logo span {
+    color: #b9a27e;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ccc;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #b9a27e;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.95) 0%,
+            rgba(0,0,0,.75) 45%,
+            rgba(0,0,0,.3) 100%
+        ),
+
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90");
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding-top: 80px;
+}
+
+.hero-small {
+    color: #b9a27e;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(55px, 8vw, 120px);
+
+    line-height: .95;
+
+    font-weight: 500;
+
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+
+    font-size: 23px;
+
+    font-weight: 400;
+
+    margin-bottom: 15px;
+}
+
+.hero p {
+
+    color: #bbb;
+
+    font-size: 18px;
+
+    max-width: 650px;
+
+    margin-bottom: 40px;
+}
+
+.buttons {
+
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+
+    padding: 15px 28px;
+
+    border: 1px solid #b9a27e;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    font-size: 12px;
+
+    transition: .3s;
+
+    display: inline-block;
+}
+
+.btn.primary {
+
+    background: #b9a27e;
+
+    color: #080808;
+}
+
+.btn:hover {
+
+    transform: translateY(-3px);
+
+    background: #fff;
+
+    border-color: #fff;
+
+    color: #080808;
+}
+
+
+/* =====================================================
+   GENERAL SECTIONS
+===================================================== */
+
+section {
+    padding: 120px 0;
+}
+
+.section-label {
+
+    color: #b9a27e;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+}
+
+.section-title {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(40px, 5vw, 70px);
+
+    font-weight: 500;
+
+    margin-bottom: 60px;
+}
+
+
+/* =====================================================
+   PROJECTS
+===================================================== */
+
+.projects {
+    background: #101010;
+}
+
+.project-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 40px;
+}
+
+.project {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #171717;
+
+    border: 1px solid transparent;
+
+    transition: .4s;
+}
+
+.project:hover {
+
+    border-color: #b9a27e;
+
+    transform: translateY(-5px);
+}
+
+.project-image {
+
+    height: 500px;
+
+    overflow: hidden;
+}
+
+.project-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform .8s ease;
+}
+
+.project:hover img {
+
+    transform: scale(1.06);
+}
+
+.project-info {
+
+    padding: 30px;
+}
+
+.project-number {
+
+    color: #b9a27e;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+}
+
+.project h3 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 32px;
+
+    margin: 10px 0;
+}
+
+.project-info p {
+
+    color: #999;
+
+    margin-bottom: 20px;
+}
+
+.project-link {
+
+    color: #b9a27e;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   ABOUT + PROFILE PHOTO
+===================================================== */
+
+.about {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+
+/* PROFILE PHOTO */
+
+.about-image {
+
+    height: 650px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #151515;
+
+    border: 1px solid rgba(255,255,255,0.10);
+}
+
+.about-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    filter: grayscale(10%);
+
+    transition: transform .8s ease,
+                filter .8s ease;
+}
+
+.about-image:hover img {
+
+    transform: scale(1.04);
+
+    filter: grayscale(0%);
+}
+
+
+/* PROFILE PHOTO LABEL */
+
+.photo-label {
+
+    position: absolute;
+
+    left: 25px;
+
+    bottom: 25px;
+
+    padding: 12px 18px;
+
+    background: rgba(0,0,0,.82);
+
+    border-left: 2px solid #b9a27e;
+
+    color: #fff;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+
+/* ABOUT TEXT */
+
+.about-text h2 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 55px;
+
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.about-text > p {
+
+    color: #aaa;
+
+    margin-bottom: 30px;
+}
+
+
+/* ABOUT STATS */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.stat {
+
+    padding: 25px;
+
+    border: 1px solid #292929;
+
+    transition: .3s;
+}
+
+.stat:hover {
+
+    border-color: #b9a27e;
+}
+
+.stat h3 {
+
+    color: #b9a27e;
+
+    font-size: 16px;
+
+    margin-bottom: 8px;
+}
+
+.stat p {
+
+    margin: 0;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   EXPERTISE
+===================================================== */
+
+.expertise {
+
+    background: #101010;
+}
+
+.skills {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.skill {
+
+    border: 1px solid #292929;
+
+    padding: 35px;
+
+    transition: .3s;
+}
+
+.skill:hover {
+
+    border-color: #b9a27e;
+
+    transform: translateY(-5px);
+}
+
+.skill h3 {
+
+    font-size: 17px;
+
+    margin-bottom: 15px;
+}
+
+.stars {
+
+    color: #b9a27e;
+
+    letter-spacing: 3px;
+}
+
+
+/* =====================================================
+   TECHNICAL DRAWINGS
+===================================================== */
+
+.drawings-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.drawing {
+
+    height: 260px;
+
+    background: #171717;
+
+    border: 1px solid #292929;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.drawing img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: .75;
+
+    transition: .5s;
+}
+
+.drawing:hover img {
+
+    transform: scale(1.05);
+
+    opacity: 1;
+}
+
+.drawing-title {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 20px;
+
+    background: rgba(0,0,0,.8);
+
+    padding: 10px 15px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =====================================================
+   PROCESS
+===================================================== */
+
+.process {
+
+    background: #101010;
+}
+
+.process-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 1px;
+
+    background: #292929;
+}
+
+.process-item {
+
+    background: #101010;
+
+    padding: 45px 30px;
+
+    transition: .3s;
+}
+
+.process-item:hover {
+
+    background: #171717;
+}
+
+.process-number {
+
+    font-size: 13px;
+
+    color: #b9a27e;
+
+    letter-spacing: 3px;
+}
+
+.process-item h3 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 28px;
+
+    margin: 15px 0;
+}
+
+.process-item p {
+
+    color: #999;
+}
+
+
+/* =====================================================
+   SERVICES
+===================================================== */
+
+.services-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.service {
+
+    padding: 40px;
+
+    border: 1px solid #292929;
+
+    transition: .3s;
+}
+
+.service:hover {
+
+    border-color: #b9a27e;
+
+    transform: translateY(-5px);
+}
+
+.service h3 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+.service p {
+
+    color: #999;
+}
+
+
+/* =====================================================
+   SOFTWARE
+===================================================== */
+
+.software {
+
+    background: #101010;
+}
+
+.software-list {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+.software-list span {
+
+    border: 1px solid #393939;
+
+    padding: 15px 25px;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+.software-list span:hover {
+
+    border-color: #b9a27e;
+
+    color: #b9a27e;
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact {
+
+    text-align: center;
+
+    background:
+
+        linear-gradient(
+            rgba(0,0,0,.88),
+            rgba(0,0,0,.95)
+        ),
+
+        url("https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=2200&q=90");
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+.contact h2 {
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(50px,7vw,90px);
+
+    margin-bottom: 25px;
+}
+
+.contact p {
+
+    color: #aaa;
+
+    margin-bottom: 35px;
+}
+
+.contact-details {
+
+    margin-top: 40px;
+
+    color: #aaa;
+}
+
+.contact-details div {
+
+    margin: 8px;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    padding: 30px;
+
+    text-align: center;
+
+    border-top: 1px solid #222;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media(max-width: 900px) {
+
+    nav {
+        display: none;
+    }
+
+    .project-grid,
+    .about,
+    .skills,
+    .drawings-grid,
+    .process-grid,
+    .services-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+
+        height: 500px;
+    }
+
+    .hero h1 {
+
+        font-size: 60px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width: 600px) {
+
+    section {
+
+        padding: 80px 0;
+    }
+
+    .hero {
+
+        min-height: 850px;
+    }
+
+    .hero h1 {
+
+        font-size: 50px;
+    }
+
+    .hero h2 {
+
+        font-size: 18px;
+    }
+
+    .hero p {
+
+        font-size: 15px;
+    }
+
+    .project-image {
+
+        height: 350px;
+    }
+
+    .about-image {
+
+        height: 450px;
+    }
+
+    .about-text h2 {
+
+        font-size: 40px;
+    }
+
+    .stats {
+
+        grid-template-columns: 1fr;
+    }
+
+    .buttons {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .btn {
+
+        width: 220px;
+
+        text-align: center;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+<div class="container nav">
+
+    <div class="logo">
+
+        AD <span>ARCHITECTURAL DESIGN</span>
+
+    </div>
+
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#projects">Projects</a>
+
+        <a href="#about">About</a>
+
+        <a href="#services">Services</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+</div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+<div class="container">
+
+<div class="hero-content">
+
+    <div class="hero-small">
+
+        AD ARCHITECTURAL DESIGN
+
+    </div>
+
+
+    <h1>
+
+        Architectural<br>
+
+        Draftsman
+
+    </h1>
+
+
+    <h2>
+
+        BIM Specialist · Revit · AutoCAD · 3D Visualisation
+
+    </h2>
+
+
+    <p>
+
+        Designing spaces. Documenting ideas. Building possibilities.
+
+    </p>
+
+
+    <div class="buttons">
+
+        <a href="#projects" class="btn primary">
+
+            View Projects
+
+        </a>
+
+
+        <a href="CV/AD-Architectural-Design-CV.pdf"
+           class="btn"
+           target="_blank">
+
+            Download CV
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<section class="projects" id="projects">
+
+<div class="container">
+
+    <div class="section-label">
+
+        Selected Work
+
+    </div>
+
+
+    <h2 class="section-title">
+
+        Featured Projects
+
+    </h2>
+
+
+    <div class="project-grid">
+
+
+        <!-- PROJECT 01 -->
+
+        <div class="project">
+
+            <div class="project-image">
+
+                <img
+                src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
+                alt="Modern Residence">
+
+            </div>
+
+
+            <div class="project-info">
+
+                <div class="project-number">
+
+                    01 — MODERN RESIDENCE
+
+                </div>
+
+
+                <h3>
+
+                    Modern Residence
+
+                </h3>
+
+
+                <p>
+
+                    Residential Design · Melbourne
+
+                </p>
+
+
+                <p>
+
+                    Architectural Drafting · Revit BIM Modelling ·
+                    Planning Documentation · Construction Documentation ·
+                    3D Visualisation
+
+                </p>
+
+
+                <a href="#" class="project-link">
+
+                    VIEW PROJECT →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROJECT 02 -->
+
+        <div class="project">
+
+            <div class="project-image">
+
+                <img
+                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85"
+                alt="Contemporary Townhouse">
+
+            </div>
+
+
+            <div class="project-info">
+
+                <div class="project-number">
+
+                    02 — CONTEMPORARY TOWNHOUSE
+
+                </div>
+
+
+                <h3>
+
+                    Contemporary Townhouse
+
+                </h3>
+
+
+                <p>
+
+                    Townhouse Development · Melbourne VIC
+
+                </p>
+
+
+                <p>
+
+                    Revit · AutoCAD · Planning + Construction Documentation
+
+                </p>
+
+
+                <a href="#" class="project-link">
+
+                    VIEW PROJECT →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROJECT 03 -->
+
+        <div class="project">
+
+            <div class="project-image">
+
+                <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85"
+                alt="House Extension">
+
+            </div>
+
+
+            <div class="project-info">
+
+                <div class="project-number">
+
+                    03 — HOUSE EXTENSION
+
+                </div>
+
+
+                <h3>
+
+                    House Extension
+
+                </h3>
+
+
+                <p>
+
+                    Before → Concept → Floor Plan → 3D → Final Design
+
+                </p>
+
+
+                <a href="#" class="project-link">
+
+                    VIEW PROJECT →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT ME + PROFILE PHOTO
+===================================================== -->
+
+<section id="about">
+
+<div class="container about">
+
+
+    <!-- PROFILE PHOTO -->
+
+    <div class="about-image">
+
+        <img
+        src="images/profile.jpg"
+        alt="AD Architectural Design - Architectural Draftsman">
+
+
+        <div class="photo-label">
+
+            ARCHITECTURAL DRAFTSMAN
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ABOUT CONTENT -->
+
+    <div class="about-text">
+
+        <div class="section-label">
+
+            About Me
+
+        </div>
+
+
+        <h2>
+
+            I TURN DESIGN IDEAS INTO BUILDABLE DOCUMENTATION.
+
+        </h2>
+
+
+        <p>
+
+            I'm an Architectural Draftsman specialising in residential
+            and commercial documentation, BIM modelling and detailed
+            architectural drawings.
+
+        </p>
+
+
+        <div class="stats">
+
+
+            <div class="stat">
+
+                <h3>
+
+                    5+ YEARS EXPERIENCE
+
+                </h3>
+
+                <p>
+
+                    Residential Projects<br>
+
+                    New homes · Extensions · Renovations
+
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h3>
+
+                    COMMERCIAL PROJECTS
+
+                </h3>
+
+                <p>
+
+                    Retail · Offices · Multi-unit developments
+
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h3>
+
+                    TECHNICAL DOCUMENTATION
+
+                </h3>
+
+                <p>
+
+                    Plans · Elevations · Sections · Details
+
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h3>
+
+                    BIM & 3D
+
+                </h3>
+
+                <p>
+
+                    Revit · AutoCAD · SketchUp · Lumion
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     EXPERTISE
+===================================================== -->
+
+<section class="expertise">
+
+<div class="container">
+
+    <div class="section-label">
+
+        My Expertise
+
+    </div>
+
+
+    <h2 class="section-title">
+
+        Software & Skills
+
+    </h2>
+
+
+    <div class="skills">
+
+
+        <div class="skill">
+
+            <h3>REVIT</h3>
+
+            <div class="stars">
+
+                ★★★★★
+
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <h3>AUTOCAD</h3>
+
+            <div class="stars">
+
+                ★★★★★
+
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <h3>SKETCHUP</h3>
+
+            <div class="stars">
+
+                ★★★★☆
+
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <h3>LUMION</h3>
+
+            <div class="stars">
+
+                ★★★★☆
+
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <h3>TWINMOTION</h3>
+
+            <div class="stars">
+
+                ★★★★☆
+
+            </div>
+
+        </div>
+
+
+        <div class="skill">
+
+            <h3>PHOTOSHOP</h3>
+
+            <div class="stars">
+
+                ★★★★☆
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TECHNICAL DRAWINGS
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+    <div class="section-label">
+
+        Technical Documentation
+
+    </div>
+
+
+    <h2 class="section-title">
+
+        Technical Drawings
+
+    </h2>
+
+
+    <div class="drawings-grid">
+
+
+        <div class="drawing">
+
+            <img
+            src="images/floor-plan.jpg"
+            alt="Architectural Floor Plan">
+
+            <div class="drawing-title">
+
+                FLOOR PLANS
+
+            </div>
+
+        </div>
+
+
+        <div class="drawing">
+
+            <img
+            src="images/elevation.jpg"
+            alt="Architectural Elevation">
+
+            <div class="drawing-title">
+
+                ELEVATIONS
+
+            </div>
+
+        </div>
+
+
+        <div class="drawing">
+
+            <img
+            src="images/section.jpg"
+            alt="Architectural Section">
+
+            <div class="drawing-title">
+
+                SECTIONS
+
+            </div>
+
+        </div>
+
+
+        <div class="drawing">
+
+            <img
+            src="images/detail.jpg"
+            alt="Architectural Detail">
+
+            <div class="drawing-title">
+
+                DETAILS
+
+            </div>
+
+        </div>
+
+
+        <div class="drawing">
+
+            <img
+            src="images/schedule.jpg"
+            alt="Architectural Schedule">
+
+            <div class="drawing-title">
+
+                SCHEDULES
+
+            </div>
+
+        </div>
+
+
+        <div class="drawing">
+
+            <img
+            src="images/revit-bim.jpg"
+            alt="Revit BIM Model">
+
+            <div class="drawing-title">
+
+                REVIT BIM
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECT PROCESS
+===================================================== -->
+
+<section class="process">
+
+<div class="container">
+
+    <div class="section-label">
+
+        How I Work
+
+    </div>
+
+
+    <h2 class="section-title">
+
+        Project Process
+
+    </h2>
+
+
+    <div class="process-grid">
+
+
+        <div class="process-item">
+
+            <div class="process-number">
+
+                01 — CONCEPT
+
+            </div>
+
+            <h3>
+
+                Concept
+
+            </h3>
+
+            <p>
+
+                Understanding the client's requirements.
+
+            </p>
+
+        </div>
+
+
+        <div class="process-item">
+
+            <div class="process-number">
+
+                02 — DESIGN
+
+            </div>
+
+            <h3>
+
+                Design
+
+            </h3>
+
+            <p>
+
+                Developing the architectural concept.
+
+            </p>
+
+        </div>
+
+
+        <div class="process-item">
+
+            <div class="process-number">
+
+                03 — BIM MODEL
+
+            </div>
+
+            <h3>
+
+                BIM Model
+
+            </h3>
+
+            <p>
+
+                Creating the detailed Revit model.
+
+            </p>
+
+        </div>
+
+
+        <div class="process-item">
+
+            <div class="process-number">
+
+                04 — DOCUMENTATION
+
+            </div>
+
+            <h3>
+
+                Documentation
+
+            </h3>
+
+            <p>
+
+                Plans · elevations · sections · details.
+
+            </p>
+
+        </div>
+
+
+        <div class="process-item">
+
+            <div class="process-number">
+
+                05 — APPROVAL
+
+            </div>
+
+            <h3>
+
+                Approval
+
+            </h3>
+
+            <p>
+
+                Planning and building permit documentation.
+
+            </p>
+
+        </div>
+
+
+        <div class="process-item">
+
+            <div class="process-number">
+
+                06 — CONSTRUCTION
+
+            </div>
+
+            <h3>
+
+                Construction
+
+            </h3>
+
+            <p>
+
+                Clear documentation ready for construction.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section id="services">
+
+<div class="container">
+
+    <div class="section-label">
+
+        What I Do
+
+    </div>
+
+
+    <h2 class="section-title">
+
+        Services
+
+    </h2>
+
+
+    <div class="services-grid">
+
+
+        <div class="service">
+
+            <h3>
+
+                Architectural Drafting
+
+            </h3>
+
+            <p>
+
+                Detailed architectural plans, elevations,
+                sections and construction drawings.
+
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+
+                Planning Documentation
+
+            </h3>
+
+            <p>
+
+                Professional documentation prepared
+                for planning and development applications.
+
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+
+                Construction Documentation
+
+            </h3>
+
+            <p>
+
+                Detailed drawings and documentation
+                for construction and building approval.
+
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+
+                BIM Modelling
+
+            </h3>
+
+            <p>
+
+                Accurate Revit BIM models for residential
+                and commercial projects.
+
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+
+                3D Visualisation
+
+            </h3>
+
+            <p>
+
+                Architectural 3D modelling and realistic
+                visualisation for design presentation.
+
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <h3>
+
+                Existing Conditions
+
+            </h3>
+
+            <p>
+
+                Existing building drawings, measured plans
+                and documentation.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SOFTWARE
+===================================================== -->
+
+<section class="software">
+
+<div class="container">
+
+    <div class="section-label">
+
+        Tools
+
+    </div>
+
+
+    <h2 class="section-title">
+
+        Software
+
+    </h2>
+
+
+    <div class="software-list">
+
+        <span>AUTODESK REVIT</span>
+
+        <span>AUTOCAD</span>
+
+        <span>SKETCHUP</span>
+
+        <span>LUMION</span>
+
+        <span>TWINMOTION</span>
+
+        <span>PHOTOSHOP</span>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="contact" id="contact">
+
+<div class="container">
+
+    <div class="section-label">
+
+        Let's Work Together
+
+    </div>
+
+
+    <h2>
+
+        Have a project in mind?
+
+    </h2>
+
+
+    <p>
+
+        Architectural Drafting · BIM · 3D Visualisation ·
+        Construction Documentation
+
+    </p>
+
+
+    <a
+    href="mailto:hello@yourname.com"
+    class="btn primary">
+
+        GET IN TOUCH
+
+    </a>
+
+
+    <div class="contact-details">
+
+        <div>
+
+            📧 hello@yourname.com
+
+        </div>
+
+
+        <div>
+
+            📱 +61 XXX XXX XXX
+
+        </div>
+
+
+        <div>
+
+            📍 Melbourne, Australia
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    © 2026 AD Architectural Design.
+    All Rights Reserved.
+
+</footer>
+
+
+</body>
+
+</html>
